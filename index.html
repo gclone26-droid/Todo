@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>To Do</title>
+  <meta name="description" content="A simple, offline-ready to-do list." />
+  <meta name="theme-color" content="#6366f1" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1c1c22" media="(prefers-color-scheme: dark)" />
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+
+  <!-- iOS home-screen support -->
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="To Do" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div>
+        <p class="date" id="today"></p>
+        <h1>To Do</h1>
+      </div>
+      <button class="install" id="installBtn" hidden>Install</button>
+    </header>
+
+    <div class="progress" aria-hidden="true"><div class="bar" id="bar"></div></div>
+    <p class="summary" id="summary"></p>
+
+    <nav class="filters" role="tablist" aria-label="Filter tasks">
+      <button role="tab" data-filter="all" aria-selected="true">All</button>
+      <button role="tab" data-filter="active" aria-selected="false">Active</button>
+      <button role="tab" data-filter="done" aria-selected="false">Done</button>
+    </nav>
+
+    <ul class="list" id="list" aria-live="polite"></ul>
+
+    <div class="empty" id="empty" hidden>
+      <div class="empty-icon">✓</div>
+      <p id="emptyText">Nothing to do. Add a task below.</p>
+    </div>
+
+    <button class="clear" id="clearDone" hidden>Clear completed</button>
+
+    <p class="ios-hint" id="iosHint" hidden>
+      To install: tap <strong>Share</strong> <span aria-hidden="true">⬆︎</span> then <strong>Add to Home Screen</strong>.
+      <button class="link" id="dismissHint">Got it</button>
+    </p>
+  </div>
+
+  <form class="composer" id="composer" autocomplete="off">
+    <input id="newTask" type="text" placeholder="Add a task…" aria-label="New task" maxlength="200" enterkeyhint="done" />
+    <label class="date-btn" title="Due date">
+      <span class="sr">Due date</span>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7zm-2 8h14v10H5V10z"/></svg>
+      <input id="newDue" type="date" />
+    </label>
+    <button type="submit" class="add" aria-label="Add task">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>
+    </button>
+  </form>
+  <div class="due-preview" id="duePreview" hidden></div>
+
+  <div class="toast" id="toast" role="status" hidden>
+    <span id="toastText"></span>
+    <button id="toastUndo">Undo</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

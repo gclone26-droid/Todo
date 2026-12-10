@@ -1,0 +1,29 @@
+# To Do (PWA)
+
+A simple to-do list you can install on your phone. Plain HTML, CSS and JS with no build step.
+
+## Features
+- Add tasks, with an optional due date (overdue dates show in red, today's in orange)
+- Tap the circle to complete a task, tap its text to edit it
+- Swipe left (or tap ✕) to delete, with Undo
+- Filter by All / Active / Done, and clear completed tasks
+- Progress bar, dark mode, works offline
+- Tasks are saved on the device (localStorage)
+
+## Install on your phone
+A PWA has to be served over **HTTPS**. Pick one option:
+
+- **Netlify Drop (easiest):** go to https://app.netlify.com/drop and drag this folder onto the page. You get an https URL.
+- **GitHub Pages:** push this folder to a repo, then turn on Settings → Pages → "Deploy from branch".
+- **Cloudflare Pages / Vercel:** import the folder as a static site with no build command.
+
+Then open the URL on your phone:
+- **iPhone (Safari):** Share → Add to Home Screen
+- **Android (Chrome):** tap the **Install** button in the app, or ⋮ → Install app
+
+## Updating
+After changing any file, bump `CACHE` in `sw.js` (e.g. `todo-v2`) so installed copies pick up the new version.
+
+## Run locally
+    python3 -m http.server 8000
+then open http://localhost:8000
