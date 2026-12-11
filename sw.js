@@ -1,5 +1,5 @@
 // Bump this when you change any app file so phones pick up the new version.
-const CACHE = 'todo-v1';
+const CACHE = 'todo-v2';
 const ASSETS = [
   './',
   './index.html',

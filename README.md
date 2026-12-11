@@ -7,6 +7,7 @@ A simple to-do list you can install on your phone. Plain HTML, CSS and JS with n
 - Tap the circle to complete a task, tap its text to edit it
 - Swipe left (or tap ✕) to delete, with Undo
 - Filter by All / Active / Done, and clear completed tasks
+- Share a task with someone (WhatsApp, SMS, email…): they get a link that adds it to their own list, and can also add it to their calendar as a reminder
 - Progress bar, dark mode, works offline
 - Tasks are saved on the device (localStorage)
 

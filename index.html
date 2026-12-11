@@ -56,7 +56,7 @@
   </div>
 
   <form class="composer" id="composer" autocomplete="off">
-    <input id="newTask" type="text" placeholder="Add a task…" aria-label="New task" maxlength="200" enterkeyhint="done" />
+    <input id="newTask" type="text" placeholder="Add a task…" aria-label="New task" enterkeyhint="done" />
     <label class="date-btn" title="Due date">
       <span class="sr">Due date</span>
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7zm-2 8h14v10H5V10z"/></svg>
@@ -71,6 +71,24 @@
   <div class="toast" id="toast" role="status" hidden>
     <span id="toastText"></span>
     <button id="toastUndo">Undo</button>
+  </div>
+
+  <div class="sheet-backdrop" id="shareSheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <p class="sheet-kicker">📝 Someone shared a reminder with you</p>
+      <h2 id="sheetTitle"></h2>
+      <label class="sheet-date">
+        <span>Due</span>
+        <input type="date" id="sheetDue" />
+      </label>
+      <button class="btn primary" id="sheetAdd">Add to my list</button>
+      <button class="btn secondary" id="sheetCal">📅 Add to my calendar</button>
+      <p class="sheet-hint" id="sheetHint" hidden>
+        Have the To Do app on your home screen? Links open in your browser, which keeps a separate list.
+        <button class="link" id="sheetCopy">Copy link</button>, then open the app and paste it into “Add a task…”.
+      </p>
+      <button class="btn ghost" id="sheetClose">Not now</button>
+    </div>
   </div>
 
   <script src="app.js"></script>
