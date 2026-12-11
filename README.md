@@ -3,8 +3,9 @@
 A simple to-do list you can install on your phone. Plain HTML, CSS and JS with no build step.
 
 ## Features
-- Add tasks, with an optional due date (overdue dates show in red, today's in orange)
-- Tap the circle to complete a task, tap its text to edit it
+- Add tasks, with an optional due date and time (overdue tasks show in red, today's in orange)
+- Several lists (e.g. Home, Work, Shopping): switch with the chips at the top, "All" shows everything; rename or delete a list with the ⋯ button
+- Tap the circle to complete a task; tap its text to edit it, change its date/time, move it to another list, or add it to your calendar
 - Swipe left (or tap ✕) to delete, with Undo
 - Filter by All / Active / Done, and clear completed tasks
 - Share a task with someone (WhatsApp, SMS, email…): they get a link that adds it to their own list, and can also add it to their calendar as a reminder
